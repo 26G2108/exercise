@@ -1,13 +1,49 @@
 from random import choice, random
 
-from flask import Flask, render_template
+from flask import Flask, redirect, render_template, request
+from flask_migrate import Migrate
+from models import Task, db
 
 app = Flask(__name__)
+app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+pymysql://db_user:db_password@localhost/app_db"
+
+
+db.init_app(app)
+Migrate(app, db)
 
 
 @app.route("/")
 def index():
-    return "Hello!"
+    tasks =Task.query.all()
+    return render_template("index.html", title="ホーム" ,tasks=tasks)
+
+@app.route("/create", methods=["POST"])
+def create():
+    task = Task(name=request.form["name"],deadline=request.form["deadline"])
+    db.session.add(task)
+    db.session.commit()
+    return f"{task.id=}, {task.name=}, {task.deadline=}, {task.created_at=}"
+
+@app.route("/update/<int:task_id>", methods=["GET", "POST"])
+def update(task_id):
+    task = Task.query.get(task_id)
+    if request.method == "GET":
+        return render_template("update.html",title="更新",task=task)
+    task.name = request.form["name"]
+    task.deadline =request.form["deadline"]
+    db.session.commit()
+    return redirect("/")
+
+@app.route("/delete/<int:task_id>", methods=["GET","POST"])
+def delete(task_id):
+    task = Task.query.get(task_id)
+    if request.method =="POST":
+        db.session.delete(task)
+        db.session.commit()
+        return redirect("/")
+    else:
+      return render_template("delete.html" ,titlel="削除",task=task)
+
 
 
 @app.route("/rand")

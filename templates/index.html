@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>{{ title }}</title>
+</head>
+<body>
+    <form action="/create" method="post">
+        タスク名<input type="text" name="name" id="name" placeholder="タスク名を入力..." required>
+        締切日時<input type="datetime-local" name="deadline" id="deadline" requierd>
+        <input type="submit" value="作成">
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>タスク名</th>
+                <th>締切日時</th>
+                <th>作成日時</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks: %}
+            <tr>
+                <td>{{ task.id  }}</td>
+                <td>{{ task.name }}</td>
+                <td>{{ task.deadline }}</td>
+                <td>{{ task.created_at }}</td>
+                <td>
+                    <a href="/update/{{ task.id }}">更新</a>
+                    <a href="/delete/{{ task.id }}">削除</a>
+                </td>
+            </tr>
+            {% else: %}
+            <tr>
+                <td colspan="5">表示する情報がありません</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

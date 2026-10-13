@@ -8,7 +8,7 @@
 <body>
   <h1>{{ title }}</h1>
   <ul>
-    {% for student, class in students.items() %}
+    {% for student, class in students.items(): %}
       <li>{{ student }} - {{ class }}クラス</li>
     {% else: %}
       <li>表示する情報はありません</li>

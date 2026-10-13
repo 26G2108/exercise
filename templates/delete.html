@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" contest=""width=device-width, initial-scale="1.0">
+    <title>{{ title }}</title>
+</head>
+<body>
+    <form action="/delete/{{ task.id }}" method="post">
+        以下のデータを削除しますか？<input type="submit" value="削除">
+        <a href="/">戻る</a>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>タスク名</th>
+                <th>締切日時</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ task.id }}</td>
+                <td>{{ task.name }}</td>
+                <td>{{task.deaddline }}</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
